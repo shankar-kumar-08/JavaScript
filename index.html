@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Greeting Page</title>
+<style>
+    body{
+    font-family: Arial;
+    text-align: center;
+}
+
+.container{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 40px;
+}
+
+.box{
+    width: 120px;
+    height: 120px;
+    border: 2px solid black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+<div id="body">
+<h1 id="greeting">Hello</h1>
+
+<div class="container">
+    <div class="box" id="red">Red</div>
+    <div class="box" id="blue">Blue</div>
+    <div class="box" id="green">Green</div>
+    <div class="box" id="yellow">Yellow</div>
+</div>
+
+<input type="text" id="name" placeholder="Enter your name">
+<button id="btn">Greet</button>
+
+<script>const greeting = document.getElementById("greeting");
+const input = document.getElementById("name");
+const button = document.getElementById("btn");
+
+const boxs = document.querySelectorAll(".box");
+
+
+button.addEventListener("click", function () {
+  let name = input.value;
+  greeting.innerHTML = "hello, " + name;
+});
+
+
+
+boxs.forEach(function(box) {
+  box.addEventListener("click", function (e) {
+    if (e.target.id === e.target.id) {
+      box.style.backgroundColor = e.target.id;
+    }
+  });
+});
+</script>
+</div>
+</body>
+</html>
